@@ -64,6 +64,16 @@
                             FontAttributes="Bold"
                             TextColor="{StaticResource TextColor}"/>
 
+                        <Button
+                            Text="Edit Entry"
+                            Style="{StaticResource Body}"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource White}"
+                            BackgroundColor="{StaticResource PrimaryColor}"
+                            CornerRadius="12"
+                            HeightRequest="48"
+                            Clicked="OnEditEntryClicked"/>
+
                         <Label
                             Text="Your diary entries will appear here. Start writing your first memory!"
                             Style="{StaticResource BodySmall}"

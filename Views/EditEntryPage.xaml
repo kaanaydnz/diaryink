@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DiaryInk.Views.EditEntryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{StaticResource BackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="20">
+
+            <Label
+                Text="Edit Entry"
+                Style="{StaticResource H1}"
+                FontAttributes="Bold"
+                TextColor="{StaticResource TextColor}"/>
+
+            <Label
+                Text="Make changes to your diary entry."
+                Style="{StaticResource BodySmall}"
+                TextColor="{StaticResource SecondaryTextColor}"/>
+
+            <Border
+                BackgroundColor="{StaticResource CardColor}"
+                Stroke="{StaticResource BorderColor}"
+                StrokeThickness="1"
+                Padding="20"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Title"
+                        Style="{StaticResource Body}"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextColor}"/>
+
+                    <Entry
+                        x:Name="TitleEntry"
+                        Placeholder="Enter a title..."
+                        BackgroundColor="{StaticResource BackgroundColor}"
+                        TextColor="{StaticResource TextColor}"
+                        PlaceholderColor="{StaticResource SecondaryTextColor}"/>
+
+                    <Label
+                        Text="Date"
+                        Style="{StaticResource Body}"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextColor}"/>
+
+                    <DatePicker
+                        x:Name="EntryDatePicker"
+                        Format="MMMM dd, yyyy"
+                        BackgroundColor="{StaticResource BackgroundColor}"
+                        TextColor="{StaticResource TextColor}"/>
+
+                    <Label
+                        Text="Your thoughts"
+                        Style="{StaticResource Body}"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextColor}"/>
+
+                    <Editor
+                        x:Name="ContentEditor"
+                        Placeholder="Edit your thoughts..."
+                        HeightRequest="200"
+                        AutoSize="TextChanges"
+                        BackgroundColor="{StaticResource BackgroundColor}"
+                        TextColor="{StaticResource TextColor}"
+                        PlaceholderColor="{StaticResource SecondaryTextColor}"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                Text="Save Changes"
+                Style="{StaticResource Body}"
+                FontAttributes="Bold"
+                TextColor="{StaticResource White}"
+                BackgroundColor="{StaticResource PrimaryColor}"
+                CornerRadius="12"
+                HeightRequest="54"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

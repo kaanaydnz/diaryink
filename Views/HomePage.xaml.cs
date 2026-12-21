@@ -12,4 +12,10 @@ public partial class HomePage : ContentPage
 	{
 		await Shell.Current.GoToAsync("add-entry");
 	}
+
+	private async void OnEditEntryClicked(object sender, EventArgs e)
+	{
+		await Shell.Current.GoToAsync("edit-entry");
+	}
+
 }

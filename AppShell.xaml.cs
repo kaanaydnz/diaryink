@@ -9,5 +9,6 @@ public partial class AppShell : Shell
 		Application.Current!.UserAppTheme = AppTheme.Light;
 
 		Routing.RegisterRoute("add-entry", typeof(Views.AddEntryPage));
+		Routing.RegisterRoute("edit-entry", typeof(Views.EditEntryPage));
 	}
 }
