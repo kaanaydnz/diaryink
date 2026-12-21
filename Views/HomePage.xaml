@@ -1,23 +1,77 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="DiaryInk.Views.HomePage">
+<ContentPage
+    x:Class="DiaryInk.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{StaticResource BackgroundColor}">
 
     <ScrollView>
         <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
+            Padding="24"
+            Spacing="16">
 
-            <Label
-                Text="DiaryInk"
-                FontSize="32"
-                FontAttributes="Bold"
-                HorizontalOptions="Center"/>
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="2">
+                    <Label
+                        Text="DiaryInk"
+                        FontSize="40"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextColor}"/>
+                </VerticalStackLayout>
+            </Grid>
 
-            <Label
-                Text="Your personal diary"
+            <VerticalStackLayout Spacing="8">
+                <Label
+                    Text="Your thoughts, your story."
+                    FontSize="32"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource TextColor}"/>
+
+                <Label
+                    Text="A little space for everything on your mind."
+                    FontSize="14"
+                    TextColor="{StaticResource SecondaryTextColor}"/>
+            </VerticalStackLayout>
+
+            <Button
+                Text="+  New Entry"
                 FontSize="16"
-                HorizontalOptions="Center"/>
+                FontAttributes="Bold"
+                TextColor="{StaticResource White}"
+                BackgroundColor="{StaticResource PrimaryColor}"
+                CornerRadius="12"
+                HeightRequest="54"
+                Clicked="OnNewEntryClicked"/>
+
+            <VerticalStackLayout Spacing="14">
+                <Label
+                    Text="Your Entries"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource TextColor}"/>
+
+                <Border
+                    BackgroundColor="{StaticResource CardColor}"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeThickness="1"
+                    Padding="20"
+                    StrokeShape="RoundRectangle 14">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="No entries yet"
+                            FontSize="17"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource TextColor}"/>
+
+                        <Label
+                            Text="Your diary entries will appear here. Start writing your first memory!"
+                            FontSize="13"
+                            TextColor="{StaticResource SecondaryTextColor}"/>
+                    </VerticalStackLayout>
+
+                </Border>
+            </VerticalStackLayout>
 
         </VerticalStackLayout>
     </ScrollView>
