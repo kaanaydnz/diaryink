@@ -12,13 +12,13 @@
 
             <Label
                 Text="New Entry"
-                FontSize="32"
+                Style="{StaticResource H1}"
                 FontAttributes="Bold"
                 TextColor="{StaticResource TextColor}"/>
 
             <Label
                 Text="Capture your thoughts and memories."
-                FontSize="14"
+                Style="{StaticResource BodySmall}"
                 TextColor="{StaticResource SecondaryTextColor}"/>
 
             <Border
@@ -32,7 +32,7 @@
 
                     <Label
                         Text="Title"
-                        FontSize="15"
+                        Style="{StaticResource Body}"
                         FontAttributes="Bold"
                         TextColor="{StaticResource TextColor}"/>
 
@@ -45,7 +45,7 @@
 
                     <Label
                         Text="Date"
-                        FontSize="15"
+                        Style="{StaticResource Body}"
                         FontAttributes="Bold"
                         TextColor="{StaticResource TextColor}"/>
 
@@ -57,7 +57,7 @@
 
                     <Label
                         Text="Your thoughts"
-                        FontSize="15"
+                        Style="{StaticResource Body}"
                         FontAttributes="Bold"
                         TextColor="{StaticResource TextColor}"/>
 
@@ -75,7 +75,7 @@
 
             <Button
                 Text="Save Entry"
-                FontSize="16"
+                Style="{StaticResource Body}"
                 FontAttributes="Bold"
                 TextColor="{StaticResource White}"
                 BackgroundColor="{StaticResource PrimaryColor}"

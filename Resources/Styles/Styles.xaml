@@ -410,4 +410,27 @@
         <Setter Property="SelectedTabColor" Value="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource Gray200}}" />
     </Style>
 
+    <Style x:Key="Title" TargetType="Label">
+        <Setter Property="FontSize" Value="40" />
+    </Style>
+    <Style x:Key="H1" TargetType="Label">
+        <Setter Property="FontSize" Value="32" />
+    </Style>
+
+    <Style x:Key="H2" TargetType="Label">
+        <Setter Property="FontSize" Value="24" />
+    </Style>
+
+    <Style x:Key="H3" TargetType="Label">
+        <Setter Property="FontSize" Value="20" />
+    </Style>
+
+    <Style x:Key="Body" TargetType="Label">
+        <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <Style x:Key="BodySmall" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+    
 </ResourceDictionary>

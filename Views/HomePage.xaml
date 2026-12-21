@@ -14,7 +14,7 @@
                 <VerticalStackLayout Spacing="2">
                     <Label
                         Text="DiaryInk"
-                        FontSize="40"
+                        Style="{StaticResource Title}"
                         FontAttributes="Bold"
                         TextColor="{StaticResource TextColor}"/>
                 </VerticalStackLayout>
@@ -23,19 +23,19 @@
             <VerticalStackLayout Spacing="8">
                 <Label
                     Text="Your thoughts, your story."
-                    FontSize="32"
+                    Style="{StaticResource H1}"
                     FontAttributes="Bold"
                     TextColor="{StaticResource TextColor}"/>
 
                 <Label
                     Text="A little space for everything on your mind."
-                    FontSize="14"
+                    Style="{StaticResource BodySmall}"
                     TextColor="{StaticResource SecondaryTextColor}"/>
             </VerticalStackLayout>
 
             <Button
                 Text="+  New Entry"
-                FontSize="16"
+                Style="{StaticResource Body}"
                 FontAttributes="Bold"
                 TextColor="{StaticResource White}"
                 BackgroundColor="{StaticResource PrimaryColor}"
@@ -46,7 +46,7 @@
             <VerticalStackLayout Spacing="14">
                 <Label
                     Text="Your Entries"
-                    FontSize="22"
+                    Style="{StaticResource H3}"
                     FontAttributes="Bold"
                     TextColor="{StaticResource TextColor}"/>
 
@@ -60,13 +60,13 @@
                     <VerticalStackLayout Spacing="8">
                         <Label
                             Text="No entries yet"
-                            FontSize="17"
+                            Style="{StaticResource Body}"
                             FontAttributes="Bold"
                             TextColor="{StaticResource TextColor}"/>
 
                         <Label
                             Text="Your diary entries will appear here. Start writing your first memory!"
-                            FontSize="13"
+                            Style="{StaticResource BodySmall}"
                             TextColor="{StaticResource SecondaryTextColor}"/>
                     </VerticalStackLayout>
 
