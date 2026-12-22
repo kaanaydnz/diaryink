@@ -87,12 +87,32 @@
                                 StrokeShape="RoundRectangle 14">
 
                                 <VerticalStackLayout Spacing="8">
-                                    <Label
-                                        Text="{Binding Title}"
-                                        Style="{StaticResource H3}"
-                                        FontAttributes="Bold"
-                                        TextColor="{StaticResource TextColor}"/>
 
+                                    <Grid
+                                        ColumnDefinitions="*,Auto"
+                                        RowDefinitions="Auto">
+                                        <Label
+                                            Grid.Column="0"
+                                            Text="{Binding Title}"
+                                            Style="{StaticResource H3}"
+                                            FontAttributes="Bold"
+                                            TextColor="{StaticResource TextColor}"
+                                            VerticalOptions="Center"/>
+
+                                        <Button
+                                            Grid.Column="1"
+                                            Text="Edit"
+                                            Style="{StaticResource BodySmall}"
+                                            TextColor="{StaticResource PrimaryColor}"
+                                            BackgroundColor="{StaticResource BackgroundColor}"
+                                            CornerRadius="8"
+                                            HeightRequest="36"
+                                            Padding="12,0"
+                                            VerticalOptions="Center"
+                                            CommandParameter="{Binding Id}"
+                                            Clicked="OnEditEntryClicked"/>
+
+                                    </Grid>
                                     <Label
                                         Text="{Binding Date, StringFormat='{0:MMMM dd, yyyy}'}"
                                         Style="{StaticResource BodySmall}"
@@ -104,6 +124,7 @@
                                         TextColor="{StaticResource TextColor}"
                                         MaxLines="3"
                                         LineBreakMode="TailTruncation"/>
+
                                 </VerticalStackLayout>
                             </Border>
                         </DataTemplate>

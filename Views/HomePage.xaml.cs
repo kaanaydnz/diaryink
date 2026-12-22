@@ -45,6 +45,10 @@ public partial class HomePage : ContentPage
 
 	private async void OnEditEntryClicked(object? sender, EventArgs e)
 	{
-		await Shell.Current.GoToAsync("edit-entry");
+		if (sender is Button button &&
+			button.CommandParameter is int entryId)
+		{
+			await Shell.Current.GoToAsync($"edit-entry?id={entryId}");
+		}
 	}
 }

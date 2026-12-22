@@ -80,7 +80,8 @@
                 TextColor="{StaticResource White}"
                 BackgroundColor="{StaticResource PrimaryColor}"
                 CornerRadius="12"
-                HeightRequest="54"/>
+                HeightRequest="54"
+                Clicked="OnSaveChangesClicked"/>
 
         </VerticalStackLayout>
     </ScrollView>
