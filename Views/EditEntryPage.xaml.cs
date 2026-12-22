@@ -90,4 +90,40 @@ public partial class EditEntryPage : ContentPage, IQueryAttributable
             await DisplayAlertAsync("Error", $"Could not update entry: {ex.Message}", "OK");
         }
     }
+
+    private async void OnDeleteClicked(object? sender, EventArgs e)
+    {
+        bool confirm = await DisplayAlertAsync(
+            "Delete Entry",
+            "Are you sure you want to delete this entry?",
+            "Delete",
+            "Cancel");
+
+        if (!confirm)
+            return;
+
+        try
+        {
+            DiaryEntry? entry = await _databaseService.GetEntryByIdAsync(_entryId);
+
+            if (entry == null)
+            {
+                await DisplayAlertAsync("Error", "Entry not found.", "OK");
+                await Shell.Current.GoToAsync("..");
+                return;
+            }
+
+            await _databaseService.DeleteEntryAsync(entry);
+
+            await DisplayAlertAsync("Success", "Your entry has been deleted.", "OK");
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Error",
+                $"Could not delete entry: {ex.Message}",
+                "OK");
+        }
+    }
 }

@@ -73,15 +73,33 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Button
-                Text="Save Changes"
-                Style="{StaticResource Body}"
-                FontAttributes="Bold"
-                TextColor="{StaticResource White}"
-                BackgroundColor="{StaticResource PrimaryColor}"
-                CornerRadius="12"
-                HeightRequest="54"
-                Clicked="OnSaveChangesClicked"/>
+            <Grid
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="12">
+
+                <Button
+                    Text="Save Changes"
+                    Style="{StaticResource Body}"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource White}"
+                    BackgroundColor="{StaticResource PrimaryColor}"
+                    CornerRadius="12"
+                    HeightRequest="54"
+                    Clicked="OnSaveChangesClicked"/>
+
+                <Button
+                    Grid.Column="1"
+                    Text="Delete"
+                    Style="{StaticResource Body}"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource White}"
+                    BackgroundColor="#B85C50"
+                    CornerRadius="12"
+                    HeightRequest="54"
+                    Padding="18,0"
+                    Clicked="OnDeleteClicked"/>
+
+            </Grid>
 
         </VerticalStackLayout>
     </ScrollView>
