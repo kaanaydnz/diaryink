@@ -12,4 +12,9 @@ public class DiaryEntry
     public DateTime Date { get; set; }
 
     public string Content { get; set; } = string.Empty;
+
+    [Ignore]
+    public string FormattedDate => Date.ToString(
+        "MMMM dd, yyyy",
+        System.Globalization.CultureInfo.GetCultureInfo("en-US"));
 }

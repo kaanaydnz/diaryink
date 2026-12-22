@@ -62,10 +62,18 @@ public partial class HomePage : ContentPage
 		string searchText = SearchEntry.Text?.Trim() ?? string.Empty;
 
 		var filteredEntries = _allEntries
-			.Where(entry =>
-				entry.Title.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-				entry.Content.Contains(searchText, StringComparison.OrdinalIgnoreCase))
-			.ToList();
+		.Where(entry =>
+			entry.Title.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+			entry.Content.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+			entry.Date.ToString("MMMM dd, yyyy", System.Globalization.CultureInfo.GetCultureInfo("en-US"))
+				.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+			entry.Date.ToString("dd.MM.yyyy")
+				.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+			entry.Date.ToString("yyyy")
+				.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+			entry.Date.ToString("dd")
+				.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+		.ToList();
 
 		EmptyState.IsVisible = _allEntries.Count == 0;
 

@@ -132,7 +132,7 @@
 
                                     </Grid>
                                     <Label
-                                        Text="{Binding Date, StringFormat='{0:MMMM dd, yyyy}'}"
+                                        Text="{Binding FormattedDate}"
                                         Style="{StaticResource BodySmall}"
                                         TextColor="{StaticResource SecondaryTextColor}"/>
 
