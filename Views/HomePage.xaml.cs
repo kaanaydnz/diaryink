@@ -77,6 +77,9 @@ public partial class HomePage : ContentPage
 
 		EmptyState.IsVisible = _allEntries.Count == 0;
 
+		NoResultsState.IsVisible =
+			_allEntries.Count > 0 && filteredEntries.Count == 0;
+
 		BindableLayout.SetItemsSource(EntriesList, filteredEntries);
 	}
 }

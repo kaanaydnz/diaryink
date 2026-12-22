@@ -90,6 +90,21 @@
                     </VerticalStackLayout>
                 </Border>
 
+                <Border
+                    x:Name="NoResultsState"
+                    IsVisible="False"
+                    BackgroundColor="{StaticResource CardColor}"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeThickness="1"
+                    Padding="20"
+                    StrokeShape="RoundRectangle 14">
+
+                    <Label
+                        Text="No matching entries found."
+                        Style="{StaticResource BodySmall}"
+                        TextColor="{StaticResource SecondaryTextColor}"/>
+
+                </Border>
 
                 <VerticalStackLayout
                     x:Name="EntriesList"
