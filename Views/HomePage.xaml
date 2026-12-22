@@ -51,6 +51,7 @@
                     TextColor="{StaticResource TextColor}"/>
 
                 <Border
+                    x:Name="EmptyState"
                     BackgroundColor="{StaticResource CardColor}"
                     Stroke="{StaticResource BorderColor}"
                     StrokeThickness="1"
@@ -64,23 +65,51 @@
                             FontAttributes="Bold"
                             TextColor="{StaticResource TextColor}"/>
 
-                        <Button
-                            Text="Edit Entry"
-                            Style="{StaticResource Body}"
-                            FontAttributes="Bold"
-                            TextColor="{StaticResource White}"
-                            BackgroundColor="{StaticResource PrimaryColor}"
-                            CornerRadius="12"
-                            HeightRequest="48"
-                            Clicked="OnEditEntryClicked"/>
-
                         <Label
                             Text="Your diary entries will appear here. Start writing your first memory!"
                             Style="{StaticResource BodySmall}"
                             TextColor="{StaticResource SecondaryTextColor}"/>
                     </VerticalStackLayout>
-
                 </Border>
+
+
+                <VerticalStackLayout
+                    x:Name="EntriesList"
+                    Spacing="12">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                BackgroundColor="{StaticResource CardColor}"
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeThickness="1"
+                                Padding="16"
+                                StrokeShape="RoundRectangle 14">
+
+                                <VerticalStackLayout Spacing="8">
+                                    <Label
+                                        Text="{Binding Title}"
+                                        Style="{StaticResource H3}"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource TextColor}"/>
+
+                                    <Label
+                                        Text="{Binding Date, StringFormat='{0:MMMM dd, yyyy}'}"
+                                        Style="{StaticResource BodySmall}"
+                                        TextColor="{StaticResource SecondaryTextColor}"/>
+
+                                    <Label
+                                        Text="{Binding Content}"
+                                        Style="{StaticResource BodySmall}"
+                                        TextColor="{StaticResource TextColor}"
+                                        MaxLines="3"
+                                        LineBreakMode="TailTruncation"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+
+                </VerticalStackLayout>
             </VerticalStackLayout>
 
         </VerticalStackLayout>
