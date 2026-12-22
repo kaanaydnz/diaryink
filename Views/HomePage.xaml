@@ -69,6 +69,29 @@
                 </Border>
 
                 <Border
+                    BackgroundColor="{StaticResource CardColor}"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeThickness="1"
+                    Padding="12,4"
+                    StrokeShape="RoundRectangle 12">
+
+                    <Picker
+                        x:Name="SortPicker"
+                        Title="Sort by date"
+                        SelectedIndex="0"
+                        TextColor="{StaticResource TextColor}"
+                        TitleColor="{StaticResource SecondaryTextColor}"
+                        SelectedIndexChanged="OnSortChanged">
+
+                        <Picker.Items>
+                            <x:String>Newest First</x:String>
+                            <x:String>Oldest First</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+                </Border>
+
+                <Border
                     x:Name="EmptyState"
                     BackgroundColor="{StaticResource CardColor}"
                     Stroke="{StaticResource BorderColor}"
