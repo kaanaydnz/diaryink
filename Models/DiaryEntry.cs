@@ -1,7 +1,10 @@
+using SQLite;
+
 namespace DiaryInk.Models;
 
 public class DiaryEntry
 {
+    [PrimaryKey, AutoIncrement]
     public int Id { get; set; }
 
     public string Title { get; set; } = string.Empty;
