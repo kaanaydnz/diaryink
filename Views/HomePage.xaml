@@ -51,6 +51,24 @@
                     TextColor="{StaticResource TextColor}"/>
 
                 <Border
+                    BackgroundColor="{StaticResource CardColor}"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeThickness="1"
+                    Padding="4"
+                    StrokeShape="RoundRectangle 12">
+
+                    <SearchBar
+                        x:Name="SearchEntry"
+                        Placeholder="Search your entries..."
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource TextColor}"
+                        PlaceholderColor="{StaticResource SecondaryTextColor}"
+                        CancelButtonColor="{StaticResource PrimaryColor}"
+                        TextChanged="OnSearchTextChanged"/>
+
+                </Border>
+
+                <Border
                     x:Name="EmptyState"
                     BackgroundColor="{StaticResource CardColor}"
                     Stroke="{StaticResource BorderColor}"

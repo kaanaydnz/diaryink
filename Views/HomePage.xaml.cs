@@ -1,11 +1,13 @@
 ﻿
 using DiaryInk.Services;
+using DiaryInk.Models;
 
 namespace DiaryInk.Views;
 
 public partial class HomePage : ContentPage
 {
 	private readonly DatabaseService _databaseService = new();
+	private List<DiaryEntry> _allEntries = new();
 
 	public HomePage()
 	{
@@ -23,11 +25,9 @@ public partial class HomePage : ContentPage
 	{
 		try
 		{
-			var entries = await _databaseService.GetEntriesAsync();
+			_allEntries = await _databaseService.GetEntriesAsync();
 
-			EmptyState.IsVisible = entries.Count == 0;
-
-			BindableLayout.SetItemsSource(EntriesList, entries);
+			ApplySearch();
 		}
 		catch (Exception ex)
 		{
@@ -50,5 +50,25 @@ public partial class HomePage : ContentPage
 		{
 			await Shell.Current.GoToAsync($"edit-entry?id={entryId}");
 		}
+	}
+
+	private void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
+	{
+		ApplySearch();
+	}
+
+	private void ApplySearch()
+	{
+		string searchText = SearchEntry.Text?.Trim() ?? string.Empty;
+
+		var filteredEntries = _allEntries
+			.Where(entry =>
+				entry.Title.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+				entry.Content.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+			.ToList();
+
+		EmptyState.IsVisible = _allEntries.Count == 0;
+
+		BindableLayout.SetItemsSource(EntriesList, filteredEntries);
 	}
 }
